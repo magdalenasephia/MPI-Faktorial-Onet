@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>The Probability Academy 🎀</title>
+<meta name="claude:search" content="Game edukasi matematika interaktif tentang peluang untuk kelas XII SMA: materi faktorial, aturan pengisian tempat, permutasi, kombinasi, kuis 15 soal dengan skor, dan refleksi. Tampilan coquette serba pink dengan pita, bunga, dan cherry.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3f6;--card:#fffaf3;--p1:#ffe4ec;--p2:#f8bbd0;--p3:#ec7fa6;--bur:#7a1f3d;--ink:#4a2030;--ok:#3f9b6b;--no:#c0455f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1219;--card:#3a1a26;--p1:#4a2233;--p2:#7a3350;--p3:#f48fb1;--bur:#ffb3cc;--ink:#ffe9f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1219;--card:#3a1a26;--p1:#4a2233;--p2:#7a3350;--p3:#f48fb1;--bur:#ffb3cc;--ink:#ffe9f0;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Quicksand,system-ui,sans-serif;font-size:16px;line-height:1.5}
+#app{height:100%;display:flex;flex-direction:column;background:radial-gradient(circle at 15% 10%,var(--p1),transparent 45%),radial-gradient(circle at 90% 90%,var(--p1),transparent 40%),var(--bg)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:8px 14px}
+.logo{font-family:Pacifico,"Brush Script MT",cursive;font-size:17px;color:var(--bur)}
+.pill{background:var(--card);border:2px solid var(--p2);border-radius:99px;padding:2px 12px;font-weight:700;font-size:14px;color:var(--bur)}
+.ib{border:2px solid var(--p2);background:var(--card);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:16px}
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding:6px 14px 16px}
+.page{display:none;max-width:820px;margin:0 auto;animation:in .5s ease}
+.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2{font-family:Pacifico,"Brush Script MT",cursive;font-weight:400;color:var(--bur);margin:.1em 0;text-align:center}
+h1{font-size:clamp(28px,7.5vw,50px);line-height:1.2}h2{font-size:clamp(21px,5vw,32px);line-height:1.3}
+h3{margin:.3em 0;color:var(--bur)}
+.card{background:var(--card);border:2px solid var(--p2);border-radius:22px;padding:14px 16px;margin:10px 0;box-shadow:0 6px 0 var(--p1)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:99px;padding:11px 22px;background:var(--p3);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--bur);transition:transform .15s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bur)}
+.btn.s{background:var(--card);color:var(--bur);border:2px solid var(--p2);box-shadow:0 4px 0 var(--p2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.sub{text-align:center;color:var(--bur);font-weight:600}
+.cover{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:6px}
+.calc{width:150px;background:var(--p2);border:4px solid var(--bur);border-radius:20px;padding:10px;position:relative;animation:fl 3s ease-in-out infinite}
+.calc .sc{background:var(--cream,#fff8ef);color:var(--bur);border-radius:8px;font-size:12px;font-weight:700;padding:5px;margin-bottom:6px}
+.calc .g{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.calc .g i{background:#fff;border-radius:5px;font-style:normal;font-size:11px;font-weight:700;color:var(--bur)}
+.bow{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:34px}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.fl{position:fixed;pointer-events:none;font-size:22px;opacity:.55;animation:up 9s linear infinite;z-index:0}
+@keyframes up{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-12vh) rotate(360deg)}}
+input,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--p2);border-radius:14px;padding:8px 12px;width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:420px}
+.chk{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:600}
+.chk span.b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--p3);display:grid;place-items:center;transition:.3s}
+.chk.d span.b{background:var(--p3)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.tab{flex:none;font:inherit;font-weight:700;border:2px solid var(--p2);background:var(--card);color:var(--bur);border-radius:99px;padding:6px 14px;cursor:pointer}
+.tab.on{background:var(--p3);color:#fff;border-color:var(--p3)}
+.f{display:inline-block;background:var(--p1);border:2px dashed var(--p3);border-radius:12px;padding:3px 12px;font-weight:700;color:var(--bur);margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:2px solid var(--p2);padding:6px;vertical-align:top}th{background:var(--p1);color:var(--bur)}
+.bar{height:12px;background:var(--p1);border-radius:99px;overflow:hidden;border:2px solid var(--p2)}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p3),var(--bur));transition:width .5s}
+.qh{display:flex;justify-content:space-between;font-weight:700;color:var(--bur);margin:6px 0;font-size:14px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--p2);border-radius:16px;padding:10px 12px;margin:6px 0;cursor:pointer;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--p3);transform:translateX(4px)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--p1);display:grid;place-items:center;color:var(--bur)}
+.opt.ok{background:#d8f3e3;border-color:var(--ok);color:#1f5c3d}.opt.no{background:#ffd9e0;border-color:var(--no);color:#7a1f3d}
+.fb{border-radius:16px;padding:10px 14px;margin:8px 0;font-weight:600}.fb.ok{background:#d8f3e3;color:#1f5c3d}.fb.no{background:#ffd9e0;color:#7a1f3d}
+.big{font-size:56px;font-weight:700;color:var(--bur);text-align:center;line-height:1}
+.em{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.em button{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--p2);border-radius:16px;padding:10px;cursor:pointer}
+.em button.on{background:var(--p2);border-color:var(--bur)}
+nav{display:flex;gap:6px;justify-content:center;padding:8px 10px 10px;background:var(--card);border-top:2px solid var(--p2)}
+nav .btn{padding:8px 14px;font-size:14px;box-shadow:0 3px 0 var(--bur)}
+.cf{position:fixed;top:-30px;pointer-events:none;z-index:99;animation:dn 1.8s ease-in forwards}
+@keyframes dn{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+@media(orientation:landscape) and (max-height:520px){h1{font-size:30px}.cover{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:14px}.calc{width:120px}.big{font-size:40px}nav{padding:4px}.top{padding:2px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="top"><span class="logo">Probability Academy 🎀</span><span><span class="pill" id="sc">⭐ 0</span> <button class="ib" id="snd" title="Suara">🔇</button></span></div>
+<main>
+<!-- COVER -->
+<section class="page on" id="p0"><div class="cover">
+<div class="calc"><span class="bow">🎀</span><div class="sc">P(A) = n(A)/n(S)</div><div class="g"><i>7</i><i>8</i><i>9</i><i>÷</i><i>4</i><i>5</i><i>6</i><i>×</i><i>1</i><i>2</i><i>3</i><i>!</i></div></div>
+<h1>THE PROBABILITY ACADEMY</h1>
+<div style="font-family:Pacifico,'Brush Script MT',cursive;font-size:17px;color:var(--p3)">Let’s Play, Learn, and Calculate! 🌸</div>
+<div class="sub">Belajar Peluang Jadi Lebih Seru! 🍒</div>
+<div class="row2"><input id="nm" placeholder="Nama pembuat ✏️" value="Nama Kamu" aria-label="Nama"><input id="kl" placeholder="Kelas" value="XII IPA 1" aria-label="Kelas"></div>
+<button class="btn" id="start" style="font-size:20px;padding:14px 34px">🎀 START GAME</button>
+</div></section>
+<!-- OBJECTIVES -->
+<section class="page" id="p1"><h2>What Will You Learn Today? 💌</h2><div class="sub">Ketuk tiap poin untuk mencentangnya ✨</div><div class="card" id="obj"></div></section>
+<!-- LEARN -->
+<section class="page" id="p2"><h2>The Secret of Probability 📚</h2><div class="tabs" id="tabs"></div><div class="card" id="lc"></div></section>
+<!-- QUIZ -->
+<section class="page" id="p3"><h2>Probability Challenge! 🎮</h2><div id="qz"></div></section>
+<!-- REFLECT -->
+<section class="page" id="p4"><h2>How Much Have You Learned? 🌷</h2>
+<div class="card"><h3>1. Materi apa yang paling mudah kamu pahami?</h3><textarea rows="2" id="r1" placeholder="Tulis jawabanmu…"></textarea></div>
+<div class="card"><h3>2. Materi apa yang masih sulit dipahami?</h3><textarea rows="2" id="r2" placeholder="Tulis jawabanmu…"></textarea></div>
+<div class="card"><h3>3. Apa perbedaan utama permutasi dan kombinasi?</h3><textarea rows="3" id="r3" placeholder="Tulis jawabanmu…"></textarea></div>
+<div class="card"><h3>4. Seberapa percaya diri kamu menyelesaikan soal peluang? <span id="cv">50%</span></h3><input type="range" id="r4" min="0" max="100" value="50" style="padding:0"></div>
+<div class="card"><h3>Bagaimana perasaanmu setelah belajar?</h3><div class="em" id="em"></div></div>
+<div style="text-align:center"><button class="btn" id="fin">💖 Selesai</button></div>
+<div class="card" id="cl" style="display:none;text-align:center"><div style="font-size:40px">🎉🎀🎉</div><h2>Congratulations! You’ve completed The Probability Academy!</h2><div class="sub" id="clm"></div></div>
+</section>
+</main>
+<nav><button class="btn s" id="bh">🏠 Home</button><button class="btn s" id="bb">◀ Back</button><button class="btn" id="bn">Next ▶</button><button class="btn s" id="br">↻ Restart</button></nav>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+let cur=0,sound=false,actx;
+function beep(f,d){if(!sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+function confetti(n=26){const e=["🎀","⭐","💗","🌸","✨","🍒"];for(let i=0;i<n;i++){const s=document.createElement("span");s.className="cf";s.textContent=e[i%6];s.style.left=Math.random()*100+"vw";s.style.fontSize=14+Math.random()*16+"px";s.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),2600)}}
+// floating decor
+["🎀","🌸","💗","🍒","✨","🤍"].forEach((e,i)=>{const s=document.createElement("span");s.className="fl";s.textContent=e;s.style.left=(8+i*17)+"%";s.style.animationDelay=(-i*1.5)+"s";s.style.animationDuration=(8+i)+"s";$("#app").appendChild(s)});
+function go(i){cur=Math.max(0,Math.min(4,i));document.querySelectorAll(".page").forEach((p,k)=>p.classList.toggle("on",k===cur));$("main").scrollTop=0;$("#bb").disabled=cur===0;$("#bn").disabled=cur===4;beep(660,.08)}
+$("#start").onclick=()=>go(1);$("#bh").onclick=()=>go(0);$("#bb").onclick=()=>go(cur-1);$("#bn").onclick=()=>go(cur+1);
+$("#br").onclick=()=>{resetQ();$("#cl").style.display="none";document.querySelectorAll("textarea").forEach(t=>t.value="");go(0)};
+$("#snd").onclick=()=>{sound=!sound;$("#snd").textContent=sound?"🔔":"🔇";beep(880,.1)};
+// objectives
+const OB=["Memahami konsep dasar peluang","Memahami dan menghitung faktorial","Menggunakan aturan pengisian tempat","Menyelesaikan soal permutasi","Menyelesaikan soal kombinasi","Membedakan penggunaan permutasi dan kombinasi dalam kehidupan sehari-hari"];
+$("#obj").innerHTML=OB.map((t,i)=>`<div class="chk" style="margin:10px 0"><span class="b">🎀</span><span>${i+1}. ${t} ⭐</span></div>`).join("");
+document.querySelectorAll(".chk").forEach(c=>c.onclick=()=>{c.classList.toggle("d");c.firstChild.textContent=c.classList.contains("d")?"✓":"🎀";if(c.classList.contains("d")){confetti(6);beep(780,.08)}});
+// material
+const L={
+"A. Peluang":`<h3>🎲 Pengertian Peluang</h3><p>Peluang adalah ukuran kemungkinan terjadinya suatu kejadian. <b>n(A)</b> = banyak kejadian yang diinginkan, <b>n(S)</b> = banyak semua kemungkinan (ruang sampel).</p><div class="f">P(A) = n(A) / n(S)</div><p><b>Contoh:</b> Melempar 1 dadu, peluang muncul mata dadu prima (2, 3, 5): n(A) = 3, n(S) = 6, maka P(A) = 3/6 = 1/2. Nilai peluang selalu antara 0 dan 1.</p>`,
+"B. Faktorial":`<h3>❗ Faktorial</h3><p>Faktorial dari n (ditulis n!) adalah hasil kali semua bilangan bulat positif dari n sampai 1.</p><div class="f">n! = n × (n−1) × (n−2) × … × 1</div><p>Ketentuan khusus: <b>0! = 1</b> dan 1! = 1.</p><p><b>Contoh:</b> 5! = 5 × 4 × 3 × 2 × 1 = 120.<br>Trik: 6!/4! = (6 × 5 × 4!)/4! = 30.</p>`,
+"C. Pengisian Tempat":`<h3>🧁 Aturan Pengisian Tempat</h3><p>Jika tempat pertama punya <b>n₁</b> cara, tempat kedua <b>n₂</b> cara, dan seterusnya, maka banyak susunan seluruhnya dikalikan.</p><div class="f">Total = n₁ × n₂ × n₃ × …</div><p><b>Contoh:</b> Kamu punya 3 blus dan 2 rok. Banyak pasangan pakaian = 3 × 2 = 6 cara.</p><p><b>Contoh lain:</b> Bilangan 2 angka dari {1,2,3} tanpa pengulangan: puluhan 3 pilihan, satuan 2 pilihan → 3 × 2 = 6 bilangan.</p>`,
+"D. Permutasi":`<h3>🎀 Permutasi (urutan penting)</h3><p>Permutasi adalah penyusunan r objek dari n objek dengan <b>memperhatikan urutan</b> (AB ≠ BA).</p><div class="f">P(n,r) = n! / (n−r)!</div><p><b>Contoh:</b> Dari 5 siswa dipilih ketua, wakil, dan sekretaris. Jabatan berbeda, jadi urutan penting.<br>P(5,3) = 5!/2! = (5 × 4 × 3 × 2!)/2! = <b>60 cara</b>.</p><p><b>Unsur sama:</b> banyak susunan huruf kata “MAMA” = 4!/(2! × 2!) = 6.</p>`,
+"E. Kombinasi":`<h3>🌸 Kombinasi (urutan tidak penting)</h3><p>Kombinasi adalah pemilihan r objek dari n objek <b>tanpa memperhatikan urutan</b> (AB = BA).</p><div class="f">C(n,r) = n! / [r! (n−r)!]</div><p><b>Contoh:</b> Memilih 3 siswa dari 5 untuk lomba beregu.<br>C(5,3) = 5!/(3! × 2!) = (5 × 4)/2 = <b>10 cara</b>.</p><p>Catatan: C(n,r) = C(n, n−r).</p>`,
+"F. Beda P & C":`<h3>⚖️ Permutasi vs Kombinasi</h3><table><tr><th></th><th>Permutasi</th><th>Kombinasi</th></tr><tr><td>Urutan</td><td>Penting</td><td>Tidak penting</td></tr><tr><td>Rumus</td><td>n!/(n−r)!</td><td>n!/[r!(n−r)!]</td></tr><tr><td>Kata kunci</td><td>susun, atur, jabatan, juara, kode</td><td>pilih, kelompok, tim, panitia</td></tr><tr><td>Contoh</td><td>Juara 1, 2, 3 dari 5 peserta: 60</td><td>Memilih 3 peserta dari 5: 10</td></tr></table><p>💡 Tanyakan: <i>“Kalau urutannya ditukar, hasilnya dianggap beda?”</i> Ya → permutasi. Tidak → kombinasi. Hubungan: P(n,r) = C(n,r) × r!</p>`};
+let tk=Object.keys(L);
+$("#tabs").innerHTML=tk.map((k,i)=>`<button class="tab${i?"":" on"}" data-k="${k}">${k}</button>`).join("");
+function showT(k){$("#lc").innerHTML=L[k];document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.k===k))}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{showT(t.dataset.k);beep(600,.06)});showT(tk[0]);
+// quiz
+const PT=[4,6,10],LV=["Mudah 🌱","Sedang 🌸","Sulit 🍒"];
+const Q=[
+{t:"Faktorial",l:0,q:"Nilai dari 4! + 3! adalah …",o:["18","24","30","36","120"],a:2,h:"Hitung tiap faktorial dulu, lalu jumlahkan.",e:"4! = 24 dan 3! = 6, sehingga 24 + 6 = 30."},
+{t:"Pengisian Tempat",l:0,q:"Rani punya 3 baju dan 4 celana. Banyak pasangan pakaian yang dapat dipakai adalah …",o:["7","12","10","14","24"],a:1,h:"Gunakan aturan perkalian.",e:"3 × 4 = 12 pasangan."},
+{t:"Peluang",l:0,q:"Sebuah dadu dilempar satu kali. Peluang muncul mata dadu genap adalah …",o:["1/6","1/3","1/2","2/3","5/6"],a:2,h:"Mata dadu genap: 2, 4, 6.",e:"n(A) = 3 dan n(S) = 6, jadi P(A) = 3/6 = 1/2."},
+{t:"Faktorial",l:0,q:"Nilai dari 6!/4! adalah …",o:["2","6","24","30","120"],a:3,h:"Uraikan 6! = 6 × 5 × 4!, lalu coret 4!.",e:"6!/4! = 6 × 5 = 30."},
+{t:"Kombinasi",l:0,q:"Banyak cara memilih 2 siswa dari 5 siswa untuk mewakili lomba adalah …",o:["5","10","20","25","60"],a:1,h:"Urutan tidak penting, jadi pakai kombinasi.",e:"C(5,2) = 5!/(2! × 3!) = (5 × 4)/2 = 10."},
+{t:"Permutasi",l:1,q:"Dari 5 siswa dipilih ketua, sekretaris, dan bendahara. Banyak susunan pengurus yang mungkin adalah …",o:["10","20","60","120","125"],a:2,h:"Jabatan berbeda, berarti urutan penting.",e:"P(5,3) = 5!/2! = 5 × 4 × 3 = 60."},
+{t:"Permutasi",l:1,q:"Banyak susunan huruf berbeda dari kata “MAMA” adalah …",o:["4","6","12","24","8"],a:1,h:"Ada unsur sama: M dua kali dan A dua kali.",e:"4!/(2! × 2!) = 24/4 = 6."},
+{t:"Pengisian Tempat",l:1,q:"Dari angka 1, 2, 3, 4, 5 akan dibuat bilangan ganjil 3 angka berbeda. Banyak bilangan yang dapat dibuat adalah …",o:["24","30","36","48","60"],a:2,h:"Isi tempat satuan dulu (harus ganjil), baru ratusan dan puluhan.",e:"Satuan: 3 pilihan (1, 3, 5). Ratusan: 4 pilihan. Puluhan: 3 pilihan. Total 3 × 4 × 3 = 36."},
+{t:"Kombinasi",l:1,q:"Dari 5 putra dan 4 putri akan dipilih tim yang terdiri dari 2 putra dan 2 putri. Banyak cara membentuk tim adalah …",o:["20","30","45","60","90"],a:3,h:"Hitung kombinasi putra dan kombinasi putri, lalu kalikan.",e:"C(5,2) × C(4,2) = 10 × 6 = 60."},
+{t:"Peluang",l:1,q:"Dua dadu dilempar bersamaan. Peluang jumlah mata dadu sama dengan 8 adalah …",o:["1/6","5/36","1/9","7/36","1/12"],a:1,h:"Daftar pasangan yang berjumlah 8. Ruang sampel = 36.",e:"Pasangan: (2,6), (3,5), (4,4), (5,3), (6,2) = 5. Jadi P = 5/36."},
+{t:"Peluang & Kombinasi",l:2,q:"Dua kartu diambil sekaligus dari satu set 52 kartu bridge. Peluang keduanya As adalah …",o:["1/13","1/169","1/221","2/221","4/663"],a:2,h:"Gunakan P = C(4,2)/C(52,2).",e:"C(4,2) = 6 dan C(52,2) = 1326, sehingga P = 6/1326 = 1/221."},
+{t:"Permutasi",l:2,q:"Lima orang duduk berjajar dalam satu baris. Jika dua orang tertentu harus selalu berdampingan, banyak susunan duduk adalah …",o:["24","48","72","96","120"],a:1,h:"Anggap dua orang itu satu blok, lalu ingat blok bisa bertukar posisi.",e:"Blok + 3 orang = 4 unsur: 4! = 24. Dua orang dalam blok bertukar: 2! = 2. Total 24 × 2 = 48."},
+{t:"Kombinasi",l:2,q:"Dari 7 orang dipilih 4 orang sebagai panitia. Jika Ayu harus selalu ikut, banyak cara memilih panitia adalah …",o:["15","20","35","30","40"],a:1,h:"Ayu sudah pasti terpilih, sisanya dipilih dari orang lain.",e:"Tinggal memilih 3 dari 6 orang lain: C(6,3) = 20."},
+{t:"Peluang & Kombinasi",l:2,q:"Sebuah kantong berisi 5 bola merah dan 3 bola biru. Dua bola diambil sekaligus. Peluang kedua bola berwarna sama adalah …",o:["5/14","3/8","13/28","15/28","1/2"],a:2,h:"Sewarna = (2 merah) atau (2 biru). Ruang sampel = C(8,2).",e:"C(5,2) + C(3,2) = 10 + 3 = 13 dan C(8,2) = 28, jadi P = 13/28."},
+{t:"Faktorial & Permutasi",l:2,q:"Jika P(n,2) = 56, maka nilai n adalah …",o:["6","7","8","9","10"],a:2,h:"P(n,2) = n!/(n−2)! = n(n−1).",e:"n(n−1) = 56 → n² − n − 56 = 0 → (n−8)(n+7) = 0, sehingga n = 8."}];
+let qi,sc,ans,ord,done;
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function resetQ(){qi=0;sc=0;ans=[];done=false;ord=Q.map(q=>shuf([0,1,2,3,4]));$("#sc").textContent="⭐ 0";renderQ()}
+function renderQ(){
+if(qi>=Q.length)return renderR();
+const q=Q[qi];
+$("#qz").innerHTML=`<div class="qh"><span>Soal ${qi+1}/15</span><span>${LV[q.l]} · +${PT[q.l]} poin</span></div><div class="bar"><i style="width:${qi/15*100}%"></i></div>
+<div class="card"><b>${q.q}</b></div>${ord[qi].map((oi,k)=>`<button class="opt" data-k="${k}"><b>${"ABCDE"[k]}</b>${q.o[oi]}</button>`).join("")}<div id="fb"></div><div style="text-align:center"><button class="btn" id="nq" disabled>${qi===14?"Lihat Hasil 🏆":"Soal berikutnya ▶"}</button></div>`;
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+$("#nq").onclick=()=>{qi++;renderQ();$("main").scrollTop=0};
+}
+function pick(k){
+if(ans[qi]!==undefined)return;
+const q=Q[qi],ci=ord[qi].indexOf(q.a),ok=k===ci;ans[qi]=ok;
+document.querySelectorAll(".opt").forEach((b,i)=>{b.disabled=true;if(i===ci)b.classList.add("ok");else if(i===k)b.classList.add("no")});
+if(ok){sc+=PT[q.l];$("#sc").textContent="⭐ "+sc;confetti();beep(880,.15);$("#fb").innerHTML=`<div class="fb ok">🎉 Benar! ${q.e}</div>`}
+else{beep(220,.25);$("#fb").innerHTML=`<div class="fb no">💡 Belum tepat. Petunjuk: ${q.h}<br>Jawaban benar: <b>${"ABCDE"[ci]}. ${q.o[q.a]}</b><br>${q.e}</div>`}
+$("#nq").disabled=false;
+}
+function renderR(){
+done=true;
+const pr=sc>=90?["Probability Queen 👑","Luar biasa! Kamu sangat menguasai peluang."]:sc>=75?["Sweet Scholar 🎀","Hebat! Tinggal sedikit lagi menuju sempurna."]:sc>=60?["Rising Star ⭐","Bagus! Pahami lagi bagian yang masih keliru."]:["Keep Practicing 🌸","Jangan menyerah! Baca ulang materi lalu coba lagi."];
+const c=[0,0,0],w=new Set();Q.forEach((q,i)=>{if(ans[i])c[q.l]++;else w.add(q.t)});
+const ben=ans.filter(Boolean).length;
+$("#qz").innerHTML=`<div class="card" style="text-align:center"><div style="font-size:40px">🏆</div><div class="big">${sc}<small style="font-size:22px">/100</small></div><h2>${pr[0]}</h2><p>${pr[1]}</p>
+<p>Benar <b>${ben}/15</b> · Mudah ${c[0]}/5 · Sedang ${c[1]}/5 · Sulit ${c[2]}/5</p>
+<div class="card" style="text-align:left"><b>📝 Evaluasi:</b> ${w.size?"Topik yang perlu diulang: <b>"+[...w].join(", ")+"</b>. Buka kembali bagian materi terkait.":"Semua soal benar, tidak ada topik yang perlu diulang. ✨"}</div>
+<button class="btn s" id="ag">↻ Main Lagi</button> <button class="btn" id="tr">Lanjut Refleksi 🌷</button></div>`;
+$("#ag").onclick=resetQ;$("#tr").onclick=()=>go(4);
+confetti(sc>=60?50:12);
+}
+resetQ();
+// reflection
+const EM=["😍 Sangat memahami!","😊 Cukup memahami.","😐 Masih sedikit bingung.","🥲 Perlu belajar lagi."];let es=-1;
+$("#em").innerHTML=EM.map((t,i)=>`<button data-i="${i}">${t}</button>`).join("");
+document.querySelectorAll("#em button").forEach(b=>b.onclick=()=>{es=+b.dataset.i;document.querySelectorAll("#em button").forEach(x=>x.classList.toggle("on",x===b));beep(700,.07)});
+$("#r4").oninput=e=>$("#cv").textContent=e.target.value+"%";
+$("#fin").onclick=()=>{$("#clm").textContent=(es>=0?"Perasaanmu: "+EM[es]+" ":"")+"Skor kuis: "+sc+"/100 💖";$("#cl").style.display="block";confetti(50);beep(990,.2);setTimeout(()=>$("#cl").scrollIntoView({behavior:"smooth"}),50)};
+go(0);
+</script>
+</body>
+</html>
